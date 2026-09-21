@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "account_id": "d555d22d3c77165e6a574f64034f327b",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "limits": {
+    "cpu_ms": 1000
+  },
+  "triggers": {
+    "crons": ["*/5 * * * *"]
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["portal@mail.digital-dropkick.com"]
+    }
+  ],
+  "name": "dd-portal-staging",
+  "routes": [
+    {
+      "pattern": "portal-staging.digital-dropkick.com",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "ENVIRONMENT": "staging",
+    "PUBLIC_ORIGIN": "https://portal-staging.digital-dropkick.com",
+    "STAFF_EMAIL": "addam@digital-dropkick.com",
+    "REPLY_TO": "addam@digital-dropkick.com",
+    "READ_ONLY": "true",
+    "ACCESS_TEAM_DOMAIN": "REPLACE_WITH_ACCESS_TEAM_URL",
+    "ACCESS_AUD": "REPLACE_WITH_ACCESS_APPLICATION_AUDIENCE",
+    "TURNSTILE_SITE_KEY": "REPLACE_WITH_SITE_KEY",
+    "EMAIL_MODE": "cloudflare",
+    "EMAIL_FROM": "portal@mail.digital-dropkick.com",
+    "EMAIL_ALLOWLIST": "addam@digital-dropkick.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dd-portal-staging",
+      "database_id": "REPLACE_WITH_ENVIRONMENT_DATABASE_UUID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "dd-portal-staging-private"
+    }
+  ]
+}

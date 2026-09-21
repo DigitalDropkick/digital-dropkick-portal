@@ -1,0 +1,30 @@
+export type Env = {
+  DB: D1Database;
+  BUCKET: R2Bucket;
+  ASSETS: Fetcher;
+  ENVIRONMENT: "local" | "staging" | "production";
+  PUBLIC_ORIGIN: string;
+  STAFF_EMAIL: string;
+  REPLY_TO: string;
+  EMAIL_MODE: "sink" | "disabled" | "resend" | "cloudflare";
+  READ_ONLY: string;
+  EMAIL?: SendEmail;
+  AUTH_SECRET: string;
+  ACCESS_TEAM_DOMAIN?: string;
+  ACCESS_AUD?: string;
+  TURNSTILE_SECRET?: string;
+  TURNSTILE_SITE_KEY?: string;
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
+  EMAIL_ALLOWLIST?: string;
+};
+export type Actor = {
+  kind: "customer" | "staff";
+  id: string;
+  email: string | null;
+  name: string;
+  csrf: string;
+  sessionHash?: string;
+  role?: "owner" | "technician";
+};
+export type AppEnv = { Bindings: Env; Variables: { actor: Actor } };

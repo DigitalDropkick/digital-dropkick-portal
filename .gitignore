@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.dev.vars*
+.env*
+!.env.example
+coverage/
+test-results/
+*.log
+*.sqlite*
+*.sql.backup
+exports/
+wrangler.staging.json
+wrangler.production.json

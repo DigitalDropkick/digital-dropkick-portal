@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dd-portal-local-only",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-09-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true,
+  },
+  "vars": {
+    "ENVIRONMENT": "local",
+    "PUBLIC_ORIGIN": "http://127.0.0.1:8787",
+    "STAFF_EMAIL": "addam@digital-dropkick.com",
+    "REPLY_TO": "addam@digital-dropkick.com",
+    "EMAIL_MODE": "sink",
+    "READ_ONLY": "false",
+    "AUTH_SECRET": "local-development-only-never-valid-on-a-remote-host",
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dd-portal-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "BUCKET", "bucket_name": "dd-portal-local" }],
+}

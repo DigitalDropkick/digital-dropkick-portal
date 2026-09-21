@@ -1,5 +1,15 @@
 # Verification record — September 20–21, 2026
 
+## September 21 laptop continuation
+
+The portal has launched; [LAUNCH.md](LAUNCH.md) supersedes the prelaunch requirements retained below. The customer handoff changes are a separate local release candidate. The updated release check passes TypeScript, Vite, the Worker dry-run and **24 automated tests**, including independently decoded QR output, print-field isolation and no-email tickets. The repeatable browser suite passes **10 test groups**, including actual local sign-in, downloads, isolated print documents, expired sessions, wrong-account recovery, clipboard failure and notification non-duplication. See [CUSTOMER-HANDOFF.md](CUSTOMER-HANDOFF.md) for commands and limits.
+
+The website candidate passed 85 viewport checks across 17 relevant routes at 320, 390, 768, 1180 and 1440 pixels. Build/route validation reports 63 public pages, 59 sitemap URLs and 2,005 internal links; the guarded packaging check verifies 484 files. The existing 18 deployment tests and site-validation regression test pass. No new routes, live deployment or infrastructure changes are implied by these local checks.
+
+The earlier verification record below is historical, including its old test count and prelaunch wording. Cloud authenticated workflow acceptance, real printer/phone scans, scheduled mail delivery/retry observation and a cloud image-inclusive recovery drill remain separate gates.
+
+A fictional laptop was also completed on the laptop preview: estimate approval and normalized image upload through the customer browser UI; work, three quality checks and collection through the actual local staff API; completed handover viewed in the customer UI. The local backup was then restored into a separate Workers/D1/R2 state directory. The restored portal preserved the approved estimate, event count and handover, returned the private image with its matching SHA-256 after sign-in, and denied anonymous image access. This is an image-inclusive **local** recovery drill, not cloud recovery proof. The reusable command is `node scripts/recovery-drill-local.mjs <local-backup-directory>`.
+
 ## Passed locally
 
 `npm run release:check`: TypeScript checks, production browser build, Worker dry-run bundle, and **19 automated tests** passed. The suite uses real local D1/R2/Workers execution. Coverage includes:

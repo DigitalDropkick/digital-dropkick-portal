@@ -83,6 +83,7 @@ app.use("/api/*", async (c, next) => {
 });
 app.get("/api/config", (c) =>
   c.json({
+    publicOrigin: c.env.PUBLIC_ORIGIN,
     local: local(c.req.raw, c.env),
     replyTo: c.env.REPLY_TO,
     turnstileSiteKey: c.env.TURNSTILE_SITE_KEY || null,

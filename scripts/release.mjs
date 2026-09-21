@@ -30,6 +30,7 @@ function check() {
     "tests/runtime.test.mjs",
     "tests/security.test.mjs",
     "tests/release.test.mjs",
+    "tests/handoff.test.mjs",
   );
 }
 export function validateConfig(config, environment) {

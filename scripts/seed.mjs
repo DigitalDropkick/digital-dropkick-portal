@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
-const origin = "http://127.0.0.1:8787";
+const origin = `http://127.0.0.1:${Number(process.env.PORTAL_DEV_PORT || 8787)}`;
 const configuration = await fetch(`${origin}/api/config`).then((r) => r.json());
 if (!configuration.local)
   throw new Error(

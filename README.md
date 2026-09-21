@@ -2,7 +2,7 @@
 
 A working customer portal and shop workspace, built for Digital Dropkick. Graphite surfaces, large type, electric green accents, responsive layouts, and a lightweight illustrated laptop. React/Vite runs on a Cloudflare Worker with Hono, D1, private R2, Turnstile, and Cloudflare Access.
 
-**This repository does not automatically deploy on push.** The default Wrangler configuration is local-only. Remote configurations deliberately contain incomplete placeholders until account provisioning and staging verification are complete.
+**This repository does not automatically deploy on push.** The portal launched on September 21, 2026; see [the launch record](docs/LAUNCH.md). The default Wrangler configuration is local-only. Checked-in remote examples retain placeholders; completed environment configurations and credentials stay outside Git.
 
 ## Run on Windows or Linux
 
@@ -28,6 +28,7 @@ Open http://127.0.0.1:8787. The seed creates fictional records only. Sign in as 
 - Laptop, desktop, phone, tablet, server, website, AI, security, and other intake, with category-specific questions and separate repair, project, and infrastructure workflows.
 - Customer email-code sessions; private work history, messages, photos, and exact estimate approval or decline.
 - Staff queue, search across records, walk-in intake without email, assessments, immutable estimate revisions, offline approval evidence, status transitions, quality checks, handover notes, hosted invoice links, and per-record JSON export.
+- Customer handoff with private job QR codes, PNG/SVG downloads, copy/share and email drafts, customer tickets, and separate staff bench labels. These additions are a local release candidate until explicitly published; see [handoff verification](docs/CUSTOMER-HANDOFF.md).
 - Transactional concurrency and idempotency checks; public and internal history; customer and staff notification outbox; bounded retries and explicit provider acceptance status.
 - Private normalized PNG storage, metadata stripping, size limits, and per-record quotas.
 - Safe local fixtures, remote authentication tests, release guards, and SQL/image backup verification.
@@ -45,6 +46,7 @@ Tests use the actual local Workers runtime with D1 and R2. Authentication tests 
 ## Operations and deployment
 
 - [Daily shop workflow](docs/OPERATIONS.md)
+- [Customer QR handoff and browser verification](docs/CUSTOMER-HANDOFF.md)
 - [Provisioning, costs, release checks, rollback, and remaining gates](docs/DEPLOYMENT.md)
 - [Implementation and verification record](docs/VERIFICATION.md)
 

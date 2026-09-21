@@ -6,6 +6,7 @@ export type User = {
   csrf: string;
 };
 export type Config = {
+  publicOrigin: string;
   local: boolean;
   replyTo: string;
   turnstileSiteKey: string | null;

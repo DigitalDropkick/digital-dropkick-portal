@@ -41,6 +41,7 @@ import {
 } from "./components";
 import { JobRow } from "./Customer";
 import Intake from "./Intake";
+import CustomerHandoff from "./CustomerHandoff";
 function cents(value: string) {
   if (!/^\d{1,8}(\.\d{1,2})?$/.test(value))
     throw new Error(
@@ -79,7 +80,13 @@ export default function Staff({
   if (path === "/staff/new")
     return <Intake config={config} user={null} staff onLogin={() => {}} />;
   if (path.startsWith("/staff/jobs/"))
-    return <StaffDetail id={path.split("/")[3]} config={config} />;
+    return (
+      <StaffDetail
+        key={path.split("/")[3]}
+        id={path.split("/")[3]}
+        config={config}
+      />
+    );
   return <Queue />;
 }
 function Queue() {
@@ -491,6 +498,12 @@ function StaffDetail({ id, config }: { id: string; config: Config }) {
           <ArrowLeft size={16} /> Shop workspace
         </Link>
         <div className="actions">
+          <CustomerHandoff
+            job={job}
+            origin={config.publicOrigin}
+            staff
+            notifications={detail.notifications}
+          />
           <button className="text-button" onClick={exportRecord}>
             <Download size={15} /> Export record
           </button>

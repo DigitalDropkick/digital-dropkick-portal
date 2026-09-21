@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import { category, closed } from "../shared/domain";
 import type { Job, JobDetail } from "../shared/domain";
-import { api, loadJob, loadJobs, normalizePhoto } from "./api";
+import { api, ApiError, loadJob, loadJobs, normalizePhoto } from "./api";
+import CustomerHandoff from "./CustomerHandoff";
 import type { Config, User } from "./api";
 import {
   Badge,
@@ -250,11 +251,13 @@ export function WorkDetail({
   config,
   user,
   onLogin,
+  onSwitchAccount,
 }: {
   id: string;
   config: Config;
   user: User | null;
   onLogin: (user: User) => void;
+  onSwitchAccount: () => Promise<void>;
 }) {
   const [detail, setDetail] = useState<JobDetail>(),
     [error, setError] = useState<unknown>(),
@@ -272,10 +275,22 @@ export function WorkDetail({
     }
   }, [id, user]);
   useEffect(() => {
+    let active = true;
     setDetail(undefined);
-    refresh().catch(setError);
-  }, [refresh]);
-  if (!user)
+    setError(undefined);
+    if (user)
+      loadJob(id)
+        .then((value) => {
+          if (active) setDetail(value);
+        })
+        .catch((e) => {
+          if (active) setError(e);
+        });
+    return () => {
+      active = false;
+    };
+  }, [id, user]);
+  if (!user || (error instanceof ApiError && error.status === 401))
     return (
       <div className="signin-layout">
         <div>
@@ -287,7 +302,13 @@ export function WorkDetail({
           </h1>
           <p className="lead">Sign in with the email linked to your request.</p>
         </div>
-        <SignIn config={config} onSuccess={onLogin} />
+        <SignIn
+          config={config}
+          onSuccess={(value) => {
+            setError(undefined);
+            onLogin(value);
+          }}
+        />
       </div>
     );
   async function decide(decision: "approved" | "declined") {
@@ -383,6 +404,18 @@ export function WorkDetail({
         </button>
       </div>
       <ErrorMessage error={error} />
+      {error instanceof ApiError && [403, 404].includes(error.status) && (
+        <section className="panel">
+          <h2>This record isn’t available to this account.</h2>
+          <p>
+            Use the email you gave the shop, or contact the shop with your
+            ticket reference.
+          </p>
+          <button className="button quiet" onClick={onSwitchAccount}>
+            Use another email
+          </button>
+        </section>
+      )}
       {notice ? (
         <div className="notice success" role="status">
           {notice}
@@ -406,6 +439,12 @@ export function WorkDetail({
             <Badge status={detail.job.status} />
           </div>
           <Timeline job={detail.job} />
+          <div className="ticket-toolbar">
+            <CustomerHandoff job={detail.job} origin={config.publicOrigin} />
+            <a className="text-link" href="#customer-message">
+              Message the shop about this job →
+            </a>
+          </div>
           <div className="detail-grid">
             <div className="detail-main">
               <section className="panel prose">

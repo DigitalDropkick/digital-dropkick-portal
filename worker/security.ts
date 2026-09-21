@@ -62,6 +62,7 @@ export function checkOrigin(c: Context<AppEnv>) {
   const origin = c.req.header("Origin");
   const allowed = local(c.req.raw, c.env)
     ? [
+        new URL(c.req.url).origin,
         "http://127.0.0.1:8787",
         "http://127.0.0.1:5173",
         "http://localhost:8787",

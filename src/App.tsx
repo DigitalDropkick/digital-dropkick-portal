@@ -1,10 +1,18 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { ArrowUpRight, LogOut, Plus, ShieldCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  LogOut,
+  Plus,
+  ShieldCheck,
+  UserRound,
+} from "lucide-react";
 import { api, ApiError, configure, remember } from "./api";
 import type { Config, User } from "./api";
 import { ErrorMessage, LaptopArt, Link, Loading, navigate } from "./components";
 import { CustomerOverview, WorkDetail } from "./Customer";
 import Intake from "./Intake";
+import FrontDeskCard from "./FrontDeskCard";
+import { frontDeskUrl } from "./links";
 const Staff = lazy(() => import("./Staff"));
 export default function App() {
   const [path, setPath] = useState(location.pathname),
@@ -34,11 +42,11 @@ export default function App() {
     document.title = `${path.startsWith("/staff") ? "Shop workspace" : path.startsWith("/start") ? "Start a request" : path.startsWith("/work") ? "My work" : "Service portal"} · Digital Dropkick`;
     document.getElementById("main")?.focus();
   }, [path]);
-  async function signOut() {
+  async function signOut(keepPlace = false) {
     try {
       await api("/auth/logout", { method: "POST", data: {} });
       setUser(null);
-      navigate("/");
+      if (!keepPlace) navigate("/");
     } catch (e) {
       setError(e);
     }
@@ -59,8 +67,17 @@ export default function App() {
       </a>
       <header className="header">
         <Link to="/" className="wordmark" aria-label="Digital Dropkick home">
-          DIGITAL <span>DROPKICK</span>
-          <small>SERVICE PORTAL</small>
+          <img
+            className="portal-logo"
+            src="/images/dropkick-guy.png"
+            width="52"
+            height="52"
+            alt=""
+          />
+          <span className="wordmark-text">
+            DIGITAL <b>DROPKICK</b>
+            <small>SERVICE PORTAL</small>
+          </span>
         </Link>
         <nav aria-label="Main navigation">
           <Link to="/work" className={path.startsWith("/work") ? "active" : ""}>
@@ -79,13 +96,13 @@ export default function App() {
             className="avatar"
             title="Sign out"
             aria-label={`Sign out ${user.name || user.email}`}
-            onClick={signOut}
+            onClick={() => signOut()}
           >
             <LogOut size={17} />
           </button>
         ) : (
           <Link to="/work" className="avatar" aria-label="Sign in">
-            DD
+            <UserRound size={18} />
           </Link>
         )}
       </header>
@@ -108,10 +125,12 @@ export default function App() {
               <Intake config={config} user={user} onLogin={setUser} />
             ) : path.startsWith("/work/") ? (
               <WorkDetail
+                key={path.split("/")[2]}
                 id={path.split("/")[2]}
                 config={config}
                 user={user}
                 onLogin={setUser}
+                onSwitchAccount={() => signOut(true)}
               />
             ) : path === "/work" ? (
               <CustomerOverview config={config} user={user} onLogin={setUser} />
@@ -260,6 +279,7 @@ export default function App() {
             )}
           </Suspense>
         ) : null}
+        {loaded && config && !path.startsWith("/staff") && <FrontDeskCard />}
       </main>
       <footer className="footer">
         <span>
@@ -267,8 +287,13 @@ export default function App() {
         </span>
         <div>
           <Link to="/help">Help & privacy</Link>
+          <a href={frontDeskUrl} target="_blank" rel="noopener noreferrer">
+            AI Front Desk{" "}
+            <span className="visually-hidden">(opens in a new tab)</span>
+            <ArrowUpRight size={12} />
+          </a>
           {user ? (
-            <button className="text-button" onClick={signOut}>
+            <button className="text-button" onClick={() => signOut()}>
               Sign out
             </button>
           ) : null}

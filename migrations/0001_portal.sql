@@ -17,7 +17,7 @@ CREATE INDEX jobs_customer ON jobs(customer_id,created_at);
 CREATE INDEX jobs_status ON jobs(status,updated_at);
 CREATE TABLE commands (actor TEXT NOT NULL, id TEXT NOT NULL, hash TEXT NOT NULL, job_id TEXT, expected_version INTEGER, result_json TEXT NOT NULL, created_at TEXT NOT NULL, PRIMARY KEY(actor,id));
 CREATE TRIGGER command_version BEFORE INSERT ON commands WHEN NEW.job_id IS NOT NULL BEGIN
-  SELECT CASE WHEN NOT EXISTS (SELECT 1 FROM jobs WHERE id=NEW.job_id AND version=NEW.expected_version) THEN RAISE(ABORT,'stale_version') END;
+  SELECT RAISE(ABORT,'stale_version') WHERE NOT EXISTS (SELECT 1 FROM jobs WHERE id=NEW.job_id AND version=NEW.expected_version);
 END;
 CREATE TABLE events (id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), actor TEXT NOT NULL, kind TEXT NOT NULL, visibility TEXT NOT NULL CHECK(visibility IN ('public','internal')), body TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE INDEX events_job ON events(job_id,created_at);
@@ -28,6 +28,6 @@ CREATE TABLE decisions (estimate_id TEXT PRIMARY KEY REFERENCES estimates(id), a
 CREATE TRIGGER decision_immutable BEFORE UPDATE ON decisions BEGIN SELECT RAISE(ABORT,'immutable_decision'); END;
 CREATE TABLE attachments (id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), object_key TEXT NOT NULL UNIQUE, name TEXT NOT NULL, visibility TEXT NOT NULL CHECK(visibility IN ('public','internal')), size INTEGER NOT NULL, sha256 TEXT NOT NULL, created_at TEXT NOT NULL);
 CREATE INDEX attachments_job ON attachments(job_id);
-CREATE TRIGGER attachment_quota BEFORE INSERT ON attachments BEGIN SELECT CASE WHEN (SELECT count(*) FROM attachments WHERE job_id=NEW.job_id)>=8 THEN RAISE(ABORT,'attachment_quota') END; END;
+CREATE TRIGGER attachment_quota BEFORE INSERT ON attachments WHEN (SELECT count(*) FROM attachments WHERE job_id=NEW.job_id)>=8 BEGIN SELECT RAISE(ABORT,'attachment_quota'); END;
 CREATE TABLE outbox (id TEXT PRIMARY KEY, job_id TEXT NOT NULL REFERENCES jobs(id), destination TEXT NOT NULL, kind TEXT NOT NULL, state TEXT NOT NULL DEFAULT 'pending' CHECK(state IN ('pending','processing','provider_accepted','failed','local_sink')), attempts INTEGER NOT NULL DEFAULT 0, available_at INTEGER NOT NULL, lease_until INTEGER, provider_id TEXT, created_at TEXT NOT NULL);
 CREATE INDEX outbox_pending ON outbox(state,available_at);

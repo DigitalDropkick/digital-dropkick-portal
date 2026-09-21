@@ -2,6 +2,30 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { validateConfig } from "../scripts/release.mjs";
+import { DatabaseSync } from "node:sqlite";
+import { unstable_splitSqlQuery } from "wrangler";
+
+test("the complete initial migration executes through Wrangler's SQL splitter", async () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    const migration = await readFile("migrations/0001_portal.sql", "utf8");
+    for (const statement of unstable_splitSqlQuery(migration))
+      db.exec(statement);
+    assert.throws(
+      () =>
+        db.exec(
+          "INSERT INTO commands(actor,id,hash,job_id,expected_version,result_json,created_at) VALUES('owner','stale','hash','missing-job',1,'{}','2026-09-21')",
+        ),
+      /stale_version/,
+    );
+    assert.equal(
+      db.prepare("SELECT count(*) AS count FROM commands").get().count,
+      0,
+    );
+  } finally {
+    db.close();
+  }
+});
 test("release guard rejects placeholders, shared hosts, exposed secrets and alternate preview URLs", async () => {
   const config = JSON.parse(
     await readFile("deploy/staging.example.json", "utf8"),

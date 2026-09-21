@@ -6,7 +6,7 @@ On the Windows build machine, Git Credential Manager is signed in as `DigitalDro
 
 The `sites` VPS is reachable as `ddropkick@100.113.81.122` over Tailscale. Its independently confirmed ED25519 host fingerprint is `SHA256:WAdYku7Yai6PGCPDHPhCmgpF0qrN6DXtcJdJMpdFV54`. The existing Caddy service is active and the static webroot is `/srv/www/digital-dropkick/current`. At inspection it points to release `dd-20260920T191122Z-15fa7d84`; **record the actual current release again before a future deployment**.
 
-Initial account inspection found no D1 databases or configured sending subdomains, and the R2 API returned “Please enable R2 through Cloudflare Dashboard.” No portal cloud resources, sending domains, or DNS records have been created by the local build. Workers Paid subscription status and Zero Trust configuration still need confirmation. The main site's origin, Caddy configuration, Front Desk backend, and VPS services have not been modified.
+Cloud provisioning was performed September 21, 2026. Workers Paid was already active; Addam approved R2 activation and owner-only test emails. Staging and production each have their own D1 database, private R2 bucket, Turnstile widget and Worker secrets. Native email sending uses `mail.digital-dropkick.com`; the existing apex Proton MX/SPF records remain unchanged. Staff Access uses the existing `ddropkickserver.cloudflareaccess.com` team and the owner-only policy. See `docs/LAUNCH.md` for acceptance evidence and publication status.
 
 ## Resource and cost decision
 
@@ -80,6 +80,8 @@ Provision production with separate storage, secrets, Turnstile, and Access confi
 ```sh
 npm run release:production -- --commit FULL_REVIEWED_COMMIT_SHA --staging-verified
 ```
+
+For an explicitly owner-approved pilot before all manual cloud acceptance checks are complete, use `--owner-approved-pilot` instead of `--staging-verified` and record the remaining checks in `docs/LAUNCH.md`. This option does not skip configuration, storage isolation, authentication secrets, clean Git, build or automated test checks. Do not describe that release as fully accepted.
 
 Start with an owner-selected pilot, then promote to general availability. The main website integration branch is `feature/service-portal` in `DigitalDropkick/digital-dropkick-site`. It adds the public `/service-portal/` page, homepage/menu links, and a required build artifact. Astro generates the sitemap entry. Private portal URLs stay out of the main sitemap.
 

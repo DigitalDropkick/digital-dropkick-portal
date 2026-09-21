@@ -187,9 +187,17 @@ function main() {
   ])
     if (!secrets.some((x) => x.name === name))
       throw new Error(`Missing Worker secret: ${name}`);
-  if (mode === "production" && !args.includes("--staging-verified"))
+  if (
+    mode === "production" &&
+    !args.includes("--staging-verified") &&
+    !args.includes("--owner-approved-pilot")
+  )
     throw new Error(
-      "Complete the staging acceptance checks, then pass --staging-verified.",
+      "Pass --staging-verified after full acceptance, or --owner-approved-pilot after explicit owner approval with remaining checks documented.",
+    );
+  if (mode === "production" && args.includes("--owner-approved-pilot"))
+    console.log(
+      "Owner-approved pilot: full cloud workflow acceptance remains outstanding. Configuration, secrets, Git, build and security checks still apply.",
     );
   check();
   if (

@@ -28,7 +28,7 @@ Open http://127.0.0.1:8787. The seed creates fictional records only. Sign in as 
 - Laptop, desktop, phone, tablet, server, website, AI, security, and other intake, with category-specific questions and separate repair, project, and infrastructure workflows.
 - Customer email-code sessions; private work history, messages, photos, and exact estimate approval or decline.
 - Staff queue, search across records, walk-in intake without email, assessments, immutable estimate revisions, offline approval evidence, status transitions, quality checks, handover notes, hosted invoice links, and per-record JSON export.
-- Customer handoff with private job QR codes, PNG/SVG downloads, copy/share and email drafts, customer tickets, and separate staff bench labels. These additions are a local release candidate until explicitly published; see [handoff verification](docs/CUSTOMER-HANDOFF.md).
+- Customer handoff with private job QR codes, PNG/SVG downloads, copy/share and email drafts, customer tickets, and separate staff bench labels. The owner-authorized release passed the staging workflow; see [handoff verification](docs/CUSTOMER-HANDOFF.md).
 - Transactional concurrency and idempotency checks; public and internal history; customer and staff notification outbox; bounded retries and explicit provider acceptance status.
 - Private normalized PNG storage, metadata stripping, size limits, and per-record quotas.
 - Safe local fixtures, remote authentication tests, release guards, and SQL/image backup verification.

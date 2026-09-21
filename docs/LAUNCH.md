@@ -1,4 +1,35 @@
-# September 21, 2026 launch record
+# September 21, 2026 customer handoff release
+
+Addam explicitly approved owner-only staging, publication to both GitHub main branches, and deployment after checks. The implementation is `9fb78db899b83e332447f05b34e65a2c3fcea096`; website integration is `786992de24bbdd88f69d71208b1bb67debd35911`. Documentation-only descendants contain this evidence. Deploy from the clean, published main using its full HEAD SHA. Production continues as an owner-approved pilot; use the release script's `--owner-approved-pilot` flag while the operating limits below remain open.
+
+## Evidence for this update
+
+- Portal release checks: 24 automated tests, both TypeScript targets, browser build and Worker dry run pass. [GitHub Actions](https://github.com/DigitalDropkick/digital-dropkick-portal/actions/runs/35598205148) passed on the implementation commit. Ten additional browser groups passed locally.
+- Owner completed real customer email-code login and Cloudflare Access staff login in the laptop browser. No authentication code or cookie was saved to the test reports.
+- A clearly marked fictional staging laptop completed customer intake, staff assessment, two estimate revisions, browser approval, private R2 image upload, repair, three quality checks and collection. A fictional website project completed approval, work, review, checks and handover. A no-email walk-in produced an honest assisted-contact ticket and a separate staff QR.
+- Independent decoding verified environment-correct customer QR codes for two jobs and the staff bench QR. Customer ticket print documents exclude staff/internal fields; one-page Letter/A4 PDFs were generated. GET/QR/handoff actions left record/event/outbox counts unchanged.
+- Anonymous job/image access failed; staff APIs stayed behind Access. The owner customer could not read the unrelated no-email record. Internal notes stayed out of the customer response. Two distinct signed-in email identities were tested locally only, as cloud mail remains owner-only.
+- Four live staging viewport checks passed at 320/390/768/1440. Main-site Front Desk opened in a separate tab without passing job context. Chat backend and framing headers were unchanged.
+- Scheduled notification dispatch was observed. Addam confirmed work-update email receipt. All 26 staging test notices reached provider acceptance after processing the remaining due notifications. This is not a delivery guarantee for future recipients or a live bounce/failure test.
+- Staging was returned to `READ_ONLY=true`; email stays restricted to `addam@digital-dropkick.com`. Its updated read-only Worker version is `80ef58f5-fb91-4382-bf51-6f8068456421`.
+- Image-inclusive cloud backup: `exports/staging-2026-09-21T12-23-32-714Z`, kept outside Git. SQL plus the real private R2 image restored into fresh isolated local Workers/D1/R2 storage. Approval history, event count, handover and authenticated image SHA-256 matched; anonymous image access failed. Recovered auth was expired and notifications sunk before starting the isolated app.
+- Website build/route/package checks passed: 63 public pages, 59 sitemap URLs, 2,005 internal links, 484 packaged files; 85 viewport checks, 18 deployment tests and one validator test passed. The static main-site chat still matched the active VPS byte-for-byte before publication.
+
+## Release and rollback
+
+The approved update reuses existing Cloudflare Workers, D1, private R2, Access, Turnstile and email settings. No database migration, secret replacement, apex DNS change, Caddy reload or Front Desk backend change is needed. Production requests retain `READ_ONLY=false`.
+
+Before publication, production Worker version `fa0366ab-e1f8-4f4b-9a6e-501971a2eac2` and website release `dd-20260921T042221Z-a2a3638b` were independently verified. Retain those as rollback targets. Worker code rollback does not restore D1/R2 data. Website rollback uses `./scripts/deploy.sh --rollback dd-20260921T042221Z-a2a3638b` in a real terminal. The protected website differences were reviewed: portal navigation/content and 14 line-ending-only public text assets; overlays remain under the existing release guard.
+
+The laptop's detailed deployment results, exact current version/release identifiers, safe test artifacts and complete changed-file lists are recorded in `/home/astro/Desktop/DDPortal/implementation-2026-09-21/STATUS.md`. Use live platform metadata to establish the currently active deployment before any later rollback; the older launch identifiers below are historical.
+
+## Remaining operating limits
+
+Physical printing and camera scans on iPhone/iPad/Android remain unverified. The image-inclusive cloud backup recovered into an isolated local runtime; restoration into newly provisioned remote Cloudflare resources remains untested. An encrypted backup destination, retention and a regular read-only window still need an operating decision before recurring backups are installed. No-email reassignment and organization delegation are separate future features. Existing shop policies and explicit estimate terms remain authoritative; no commercial terms were invented. See [customer handoff](CUSTOMER-HANDOFF.md) and [operations](OPERATIONS.md).
+
+---
+
+# Initial Windows launch record (historical)
 
 Addam explicitly instructed publication after reporting that the staging login code arrived and was tested on his iPad. This is an owner-approved initial launch. The Windows browser does not share the iPad's authenticated session.
 

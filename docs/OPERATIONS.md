@@ -9,7 +9,7 @@
 7. Advance through the available stages. Paid work requires approval of the current estimate. Completion requires recorded checks and handover details. The record stays available after completion.
 8. Use customer messages for information the customer should see, and internal notes for shop-only information. Image visibility follows the selected message visibility. Never store passwords, device unlock codes, private keys, or payment-card data in either area.
 
-## Customer handoff (local release candidate)
+## Customer handoff
 
 Open a job and choose **Customer handoff**. The customer ticket contains its own authenticated work link, a QR code, a reference, a service category label and sign-in instructions. Choose **Copy customer link**, **Copy message**, **Share link**, or **Draft email** to prepare a personal handoff. The email draft deliberately leaves the recipient empty for you to verify. These controls do not send automatically or add outbox notices. PNG and SVG downloads are generated in the browser without a QR service.
 
